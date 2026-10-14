@@ -11,12 +11,12 @@ public record CharacterBuildRequestDTO(
         @NotBlank(message = "The title is required")
         @Size(max = 100, message = "The title cannot exceed 100 characters")
         String title,
+        @NotBlank(message = "The author is required")
+        String author,
         @NotNull(message = "You must specify the job class")
         JobClass jobClass,
         @NotNull(message = "You must specify the build type")
         BuildType buildType,
-        @Size(max=255, message = "The description is too long")
-        String description,
         @NotBlank(message = "The build content cannot be  empty")
         String content) {
 }
