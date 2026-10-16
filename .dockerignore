@@ -5,6 +5,7 @@ target/
 .idea/
 *.log
 *.sh
+.env
 .dockerignore
 Dockerfile
 docker-compose.yml
