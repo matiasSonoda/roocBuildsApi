@@ -1,5 +1,6 @@
 package com.roocbuilds.api.model.entity;
 
+import com.roocbuilds.api.model.dto.CharacterBuildRequestDTO;
 import com.roocbuilds.api.model.enums.BuildType;
 import com.roocbuilds.api.model.enums.JobClass;
 import jakarta.persistence.*;
@@ -26,6 +27,9 @@ public class CharacterBuild {
     @Column(nullable = false, length = 100)
     private String title;
 
+    @Column(nullable = false, length = 100)
+    private String author;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "job_class", nullable = false)
     private JobClass jobClass;
@@ -41,10 +45,14 @@ public class CharacterBuild {
     @Column(name = "created_at", updatable = false)
     private LocalDate createdAt;
 
-    @Column(length = 255)
-    private String description;
-
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
+    public CharacterBuild(CharacterBuildRequestDTO dto){
+        this.title = dto.title();
+        this.author = dto.author();
+        this.jobClass = dto.jobClass();
+        this.buildType = dto.buildType();
+        this.content = dto.content();
+    }
 }
