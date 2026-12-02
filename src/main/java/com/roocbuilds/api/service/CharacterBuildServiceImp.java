@@ -20,18 +20,9 @@ public class CharacterBuildServiceImp implements  ICharacterBuildService{
 
 
     public List<CharacterBuildResponseDTO> getAllBuildCharacter(){
-        return buildRepository.findAll().stream().map(build -> {
-            return new CharacterBuildResponseDTO(
-                    build.getId(),
-                    build.getTitle(),
-                    build.getJobClass(),
-                    build.getBuildType(),
-                    build.getVotes(),
-                    build.getDescription(),
-                    build.getContent(),
-                    build.getCreatedAt()
-            );
-        }).toList();
+        return buildRepository.findAll().stream()
+                .map(CharacterBuildResponseDTO::new)
+                .toList();
     }
 
     @Override
@@ -39,38 +30,15 @@ public class CharacterBuildServiceImp implements  ICharacterBuildService{
         CharacterBuild foundBuild =  buildRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("The build with ID " + id + " does not exist")
         );
-        return new CharacterBuildResponseDTO(
-                foundBuild.getId(),
-                foundBuild.getTitle(),
-                foundBuild.getJobClass(),
-                foundBuild.getBuildType(),
-                foundBuild.getVotes(),
-                foundBuild.getDescription(),
-                foundBuild.getContent(),
-                foundBuild.getCreatedAt()
-        );
+        return new CharacterBuildResponseDTO(foundBuild);
     }
 
     public CharacterBuildResponseDTO createBuild( CharacterBuildRequestDTO requestDTO) {
-        CharacterBuild characterBuild = new CharacterBuild();
-        characterBuild.setTitle(requestDTO.title());
-        characterBuild.setDescription(requestDTO.description());
-        characterBuild.setContent(requestDTO.content());
-        characterBuild.setJobClass(requestDTO.jobClass());
-        characterBuild.setBuildType(requestDTO.buildType());
+        CharacterBuild characterBuild = new CharacterBuild(requestDTO);
 
         CharacterBuild saveBuild = buildRepository.save(characterBuild);
 
-        return new CharacterBuildResponseDTO(
-                saveBuild.getId(),
-                saveBuild.getTitle(),
-                saveBuild.getJobClass(),
-                saveBuild.getBuildType(),
-                saveBuild.getVotes(),
-                saveBuild.getDescription(),
-                saveBuild.getContent(),
-                saveBuild.getCreatedAt()
-        );
+        return new CharacterBuildResponseDTO(saveBuild);
     }
 
     @Override

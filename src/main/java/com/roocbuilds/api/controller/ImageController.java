@@ -19,7 +19,6 @@ import io.github.cdimascio.dotenv.Dotenv;
 @RestController
 @RequestMapping("/api/v1/images")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 public class ImageController {
 
     private final IImageService imageService;

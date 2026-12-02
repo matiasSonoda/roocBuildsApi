@@ -1,7 +1,7 @@
 # ==========================================
 # ETAPA 1: Constructor (Builder)
 # ==========================================
-FROM eclipse-temurin:21-jdk-alpine AS builder
+FROM eclipse-temurin:27-jdk-alpine AS builder
 WORKDIR /build
 
   # Caché Estratégico: Copiamos SOLO el pom.xml y el wrapper de Maven
@@ -27,7 +27,7 @@ RUN java -Djarmode=tools -jar target/*-exec.jar extract --layers --launcher --de
   # ETAPA 3: Producción (Imagen Final Liviana)
   # ==========================================
   # Usamos JRE (Solo entorno de ejecución, no JDK) sobre Alpine Linux (pesa ~5MB)
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:27-jre-alpine
 WORKDIR /app
 RUN mkdir -p /app/images
 RUN chmod 777 /app/images
