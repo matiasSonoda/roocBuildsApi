@@ -15,7 +15,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/builds")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 public class CharacterBuildController {
 
     private final ICharacterBuildService buildService;
