@@ -14,7 +14,8 @@ public record CharacterBuildResponseDTO(
         BuildType buildType,
         Integer votes,
         String content,
-        LocalDate createdAt
+        LocalDate createdAt,
+        String language
 ) {
     public CharacterBuildResponseDTO(CharacterBuild build) {
         this(
@@ -25,7 +26,8 @@ public record CharacterBuildResponseDTO(
                 build.getBuildType(),
                 build.getVotes(),
                 build.getContent(),
-                build.getCreatedAt()
+                build.getCreatedAt(),
+                build.getLanguage()
         );
     }
 }

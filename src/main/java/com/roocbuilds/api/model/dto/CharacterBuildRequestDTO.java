@@ -18,5 +18,7 @@ public record CharacterBuildRequestDTO(
         @NotNull(message = "You must specify the build type")
         BuildType buildType,
         @NotBlank(message = "The build content cannot be  empty")
-        String content) {
+        String content,
+        @NotBlank(message = "Language is required")
+        String language) {
 }

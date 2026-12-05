@@ -4,6 +4,7 @@ import com.roocbuilds.api.model.dto.CharacterBuildRequestDTO;
 import com.roocbuilds.api.model.enums.BuildType;
 import com.roocbuilds.api.model.enums.JobClass;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,6 +48,9 @@ public class CharacterBuild {
 
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
+
+    @Column(nullable = false, length = 100)
+    private String language;
 
     public CharacterBuild(CharacterBuildRequestDTO dto){
         this.title = dto.title();
