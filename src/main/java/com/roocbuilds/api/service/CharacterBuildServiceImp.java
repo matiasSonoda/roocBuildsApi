@@ -6,6 +6,10 @@ import com.roocbuilds.api.model.entity.CharacterBuild;
 import com.roocbuilds.api.repository.ICharacterBuildRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,9 +24,24 @@ public class CharacterBuildServiceImp implements  ICharacterBuildService{
 
 
     public List<CharacterBuildResponseDTO> getAllBuildCharacter(){
+
         return buildRepository.findAll().stream()
                 .map(CharacterBuildResponseDTO::new)
                 .toList();
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CharacterBuildResponseDTO> getAllBuildCharacter(int page, int size) {
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(Sort.Direction.DESC,"votes","id"));
+
+        return buildRepository.findAll(pageable).map(CharacterBuildResponseDTO::new);
+
     }
 
     @Override
@@ -31,6 +50,11 @@ public class CharacterBuildServiceImp implements  ICharacterBuildService{
                 () -> new EntityNotFoundException("The build with ID " + id + " does not exist")
         );
         return new CharacterBuildResponseDTO(foundBuild);
+    }
+
+    @Override
+    public void deleteAllBuilds() {
+        buildRepository.deleteAll();
     }
 
     public CharacterBuildResponseDTO createBuild( CharacterBuildRequestDTO requestDTO) {

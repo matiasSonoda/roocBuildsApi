@@ -11,6 +11,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
+      # Puerto de Computadora:Puerto Contenedor
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data

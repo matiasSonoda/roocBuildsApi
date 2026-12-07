@@ -6,6 +6,7 @@ import com.roocbuilds.api.service.ICharacterBuildService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,14 +25,24 @@ public class CharacterBuildController {
 
 
     @GetMapping("")
-    public ResponseEntity<List<CharacterBuildResponseDTO>> getAllBuildCharacter(){
-        return ResponseEntity.status(HttpStatus.OK).body(buildService.getAllBuildCharacter());
+    public ResponseEntity<Page<CharacterBuildResponseDTO>> getAllBuildCharacter(
+            @RequestParam(defaultValue = "0") int page){
+
+        return ResponseEntity.status(HttpStatus.OK).body(buildService.getAllBuildCharacter(page, 10));
+
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<CharacterBuildResponseDTO> getOneBuildCharacter(@PathVariable Long id){
+
         CharacterBuildResponseDTO response = buildService.getOneBuildCharacter(id);
+
+        if (response == null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
         return ResponseEntity.status(HttpStatus.OK).body(response);
+
     }
 
     @PostMapping("")
@@ -44,19 +55,54 @@ public class CharacterBuildController {
         // Devolvemos el código 201 (Created) y el objeto creado
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
     @PatchMapping("/vote/{id}")
     public ResponseEntity<Integer> patchVote(@PathVariable Long id) {
+
+        CharacterBuildResponseDTO build = buildService.getOneBuildCharacter(id);
+
+        if (build == null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
         Integer newTotalVotes = buildService.patchVote(id);
         return ResponseEntity.ok(newTotalVotes);
+
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBuild(@PathVariable Long id,
-                                            @RequestHeader(value="X-admin-Token", required=false) String token) {
-        if (token == null || !token.equals(secretAdminToken)){
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+                                            @RequestHeader(value="X-Admin-Token", required = true) String token) {
+
+        if (!token.equals(secretAdminToken)){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
+
+        CharacterBuildResponseDTO build = buildService.getOneBuildCharacter(id);
+        if (build == null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
         buildService.deleteBuild(id);
         return ResponseEntity.noContent().build();
+
+    }
+
+    @DeleteMapping("")
+    public ResponseEntity<Void> deleteAllBuild(
+            @RequestHeader(value="X-Admin-Token", required = true) String token) {
+
+        if (!token.equals(secretAdminToken)){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        List<CharacterBuildResponseDTO> buildList = buildService.getAllBuildCharacter();
+        if (buildList.isEmpty()){
+            return ResponseEntity.noContent().build();
+        }
+
+        buildService.deleteAllBuilds();
+        return ResponseEntity.noContent().build();
+
     }
 }
