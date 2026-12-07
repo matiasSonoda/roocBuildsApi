@@ -58,5 +58,6 @@ public class CharacterBuild {
         this.jobClass = dto.jobClass();
         this.buildType = dto.buildType();
         this.content = dto.content();
+        this.language = dto.language();
     }
 }
