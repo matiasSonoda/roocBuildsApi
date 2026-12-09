@@ -15,7 +15,9 @@ public enum JobClass {
     HIGH_WIZZARD("High Wizzard"),
     PROFESSOR("Professor"),
     MASTERSMITH("Mastersmith"),
-    BIOCHEMIST("Biochemist");
+    BIOCHEMIST("Biochemist"),
+    SUMMONER("Summoner"),
+    REBELLION("Rebellion"),;
 
     private final String nameClass;
 
