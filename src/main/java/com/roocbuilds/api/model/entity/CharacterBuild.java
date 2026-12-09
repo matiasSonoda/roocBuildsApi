@@ -56,7 +56,7 @@ public class CharacterBuild {
     @Column(nullable = true, length = 100)
     private String server;
 
-    @Column(nullable = true)
+    @Column(name= "is_video", nullable = true)
     private Boolean isVideo;
 
     public CharacterBuild(CharacterBuildRequestDTO dto){
