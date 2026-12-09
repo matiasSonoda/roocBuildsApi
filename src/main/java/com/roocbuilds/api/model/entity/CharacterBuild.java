@@ -5,6 +5,7 @@ import com.roocbuilds.api.model.enums.BuildType;
 import com.roocbuilds.api.model.enums.JobClass;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jdk.jfr.BooleanFlag;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -49,8 +50,14 @@ public class CharacterBuild {
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = true, length = 100)
     private String language;
+
+    @Column(nullable = true, length = 100)
+    private String server;
+
+    @Column(nullable = true)
+    private Boolean isVideo;
 
     public CharacterBuild(CharacterBuildRequestDTO dto){
         this.title = dto.title();
@@ -59,5 +66,7 @@ public class CharacterBuild {
         this.buildType = dto.buildType();
         this.content = dto.content();
         this.language = dto.language();
+        this.server = dto.server();
+        this.isVideo = dto.isVideo();
     }
 }

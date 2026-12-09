@@ -20,5 +20,9 @@ public record CharacterBuildRequestDTO(
         @NotBlank(message = "The build content cannot be  empty")
         String content,
         @NotBlank(message = "Language is required")
-        String language) {
+        String language,
+        @NotBlank(message = "Server is required")
+        String server,
+        @NotNull(message = "isVideo is required")
+        Boolean isVideo) {
 }

@@ -15,7 +15,9 @@ public record CharacterBuildResponseDTO(
         Integer votes,
         String content,
         LocalDate createdAt,
-        String language
+        String language,
+        String server,
+        Boolean isVideo
 ) {
     public CharacterBuildResponseDTO(CharacterBuild build) {
         this(
@@ -27,7 +29,9 @@ public record CharacterBuildResponseDTO(
                 build.getVotes(),
                 build.getContent(),
                 build.getCreatedAt(),
-                build.getLanguage()
+                build.getLanguage(),
+                build.getServer(),
+                build.getIsVideo()
         );
     }
 }
