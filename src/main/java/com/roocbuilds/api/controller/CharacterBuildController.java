@@ -1,7 +1,10 @@
 package com.roocbuilds.api.controller;
 
+import com.roocbuilds.api.model.dto.CharacterBuildFilter;
 import com.roocbuilds.api.model.dto.CharacterBuildRequestDTO;
 import com.roocbuilds.api.model.dto.CharacterBuildResponseDTO;
+import com.roocbuilds.api.model.enums.BuildType;
+import com.roocbuilds.api.model.enums.JobClass;
 import com.roocbuilds.api.service.ICharacterBuildService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,9 +29,15 @@ public class CharacterBuildController {
 
     @GetMapping("")
     public ResponseEntity<Page<CharacterBuildResponseDTO>> getAllBuildCharacter(
+            @RequestParam(required = false)JobClass jobClass,
+            @RequestParam(required = false) BuildType buildType,
+            @RequestParam(required = false) String language,
+            @RequestParam(required = false) String server,
+            @RequestParam(required = false) Boolean isVideo,
             @RequestParam(defaultValue = "0") int page){
+        CharacterBuildFilter filter = new CharacterBuildFilter(jobClass, buildType, language, server, isVideo);
 
-        return ResponseEntity.status(HttpStatus.OK).body(buildService.getAllBuildCharacter(page, 10));
+        return ResponseEntity.status(HttpStatus.OK).body(buildService.getAllBuildCharacter(filter, page, 10));
 
     }
 

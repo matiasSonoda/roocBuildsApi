@@ -1,15 +1,18 @@
 package com.roocbuilds.api.service;
 
+import com.roocbuilds.api.model.dto.CharacterBuildFilter;
 import com.roocbuilds.api.model.dto.CharacterBuildRequestDTO;
 import com.roocbuilds.api.model.dto.CharacterBuildResponseDTO;
 import com.roocbuilds.api.model.entity.CharacterBuild;
 import com.roocbuilds.api.repository.ICharacterBuildRepository;
+import com.roocbuilds.api.repository.specification.CharacterBuildSpecifications;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,15 +36,18 @@ public class CharacterBuildServiceImp implements  ICharacterBuildService{
 
     @Override
     @Transactional(readOnly = true)
-    public Page<CharacterBuildResponseDTO> getAllBuildCharacter(int page, int size) {
+    public Page<CharacterBuildResponseDTO> getAllBuildCharacter(CharacterBuildFilter filter, int page, int size) {
 
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by(Sort.Direction.DESC,"votes","id"));
 
-        return buildRepository.findAll(pageable).map(CharacterBuildResponseDTO::new);
+        Specification<CharacterBuild> spec = CharacterBuildSpecifications.buildSpecification(filter);
 
+        Page<CharacterBuild> builds =  buildRepository.findAll(spec, pageable);
+
+        return builds.map(CharacterBuildResponseDTO::new);
     }
 
     @Override

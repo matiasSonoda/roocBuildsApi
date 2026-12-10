@@ -1,5 +1,6 @@
 package com.roocbuilds.api.service;
 
+import com.roocbuilds.api.model.dto.CharacterBuildFilter;
 import com.roocbuilds.api.model.dto.CharacterBuildRequestDTO;
 import com.roocbuilds.api.model.dto.CharacterBuildResponseDTO;
 import jakarta.validation.Valid;
@@ -21,7 +22,7 @@ public interface ICharacterBuildService {
 
     @Nullable List<CharacterBuildResponseDTO> getAllBuildCharacter();
 
-    Page<CharacterBuildResponseDTO> getAllBuildCharacter(int page, int size );
+    Page<CharacterBuildResponseDTO> getAllBuildCharacter(CharacterBuildFilter filter, int page, int size );
 
     CharacterBuildResponseDTO getOneBuildCharacter(Long id);
 
