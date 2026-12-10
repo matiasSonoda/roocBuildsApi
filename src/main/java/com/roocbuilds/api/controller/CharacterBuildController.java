@@ -37,7 +37,7 @@ public class CharacterBuildController {
             @RequestParam(defaultValue = "0") int page){
         CharacterBuildFilter filter = new CharacterBuildFilter(jobClass, buildType, language, server, isVideo);
 
-        return ResponseEntity.status(HttpStatus.OK).body(buildService.getAllBuildCharacter(filter, page, 10));
+        return ResponseEntity.status(HttpStatus.OK).body(buildService.getAllBuildCharacter(filter, page, 9));
 
     }
 
